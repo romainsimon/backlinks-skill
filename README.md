@@ -16,7 +16,7 @@ Then ask your agent, from your project folder:
 Get my site its first backlinks. Write the listings from my README. I submit them myself.
 ```
 
-[Other ways to install](#install) · [What it does](#what-it-does) · [Daily round](#let-it-run-every-day) · [The full list](#the-full-list) · [FAQ](#faq)
+[Other ways to install](#install) · [What it does](#what-it-does) · [Daily round](#let-it-run-every-day) · [The full list](#the-full-list) · [Connect](#connect-your-member-account) · [FAQ](#faq)
 
 ## What it does
 
@@ -78,6 +78,25 @@ On agents with a schedule, the skill does a short daily round: up to three new s
 The skill is free and works on its own, with free sample sites and what it finds on the web.
 
 [Backlinks List](https://backlinks-list.com) is the private list behind it: more than 200 sites picked by hand, with their Domain Rating, a note on how to get the link and, when we know them, the price, the effort and the link type. One payment of $49. Members press "Connect my agent" on their account page and the skill loads the list by itself.
+
+## Connect your member account
+
+The skill is a text file that your agent reads. There is no program to install and no server to run: the agent loads the list with one HTTP request.
+
+1. Sign in at [backlinks-list.com/user](https://backlinks-list.com/user) and press "Connect my agent".
+2. Paste the copied message in your agent. It contains your personal key, which starts with `bl_`.
+3. The agent saves the key in `~/.backlinks-list/key` and the list in `~/.backlinks-list/list.json`. The next sessions find them there.
+
+You can also set the key yourself in `BACKLINKS_LIST_KEY`, or call the API from your own script:
+
+```bash
+curl -fsS https://backlinks-list.com/api/member/list \
+  -H "Authorization: Bearer $BACKLINKS_LIST_KEY" -o list.json
+```
+
+It returns the whole list as JSON. `401` means the key is wrong, `403` means the account is not a member. If your agent cannot make requests, download the file on the same page and attach it.
+
+The key opens the list and nothing else. Keep the key and the list out of your repository: the list is paid content.
 
 ## What it will not do
 
