@@ -77,7 +77,7 @@ On agents with a schedule, the skill does a short daily round: up to three new s
 
 The skill is free and works on its own, with free sample sites and what it finds on the web.
 
-[Backlinks List](https://backlinks-list.com) is the private list behind it: more than 200 sites picked by hand, each with its Domain Rating, price, link type, where to submit, the steps and the catch. One payment of $49. Members press "Connect my agent" on their account page and the skill loads the list by itself.
+[Backlinks List](https://backlinks-list.com) is the private list behind it: more than 200 sites picked by hand, with their Domain Rating, a note on how to get the link and, when we know them, the price, the effort and the link type. One payment of $49. Members press "Connect my agent" on their account page and the skill loads the list by itself.
 
 ## What it will not do
 
@@ -89,7 +89,7 @@ Links are one signal among many. Nobody can promise a position in Google, a Doma
 No. It prepares the text and opens the right page. You sign in, solve the captcha and press the button. That keeps your accounts safe and your listings accepted.
 
 **Do I need the paid list?**
-No. Without it, your agent starts with the free samples and searches the web for more. With it, it picks from sites we already checked and follows their instructions.
+No. Without it, your agent starts with the free samples and searches the web for more. With it, it picks from our private list and starts from our notes.
 
 **What is a dofollow link?**
 A link without `nofollow`, `ugc` or `sponsored` in its `rel` attribute. It can pass ranking credit. Nofollow links still bring visitors and mentions.
