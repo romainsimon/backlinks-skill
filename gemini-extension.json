@@ -1,0 +1,10 @@
+{
+  "name": "backlinks",
+  "version": "2.0.0",
+  "description": "Gets a website its first backlinks: picks the sites, writes the listings, tracks them in your repository and checks that the links are live and dofollow.",
+  "mcpServers": {
+    "backlinks-list": {
+      "httpUrl": "https://backlinks-list.com/mcp"
+    }
+  }
+}

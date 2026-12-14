@@ -52,6 +52,12 @@ npx skills add romainsimon/backlinks-skill
 /plugin install backlinks@backlinks-list
 ```
 
+**Gemini CLI extension** (the skill and the MCP server together):
+
+```bash
+gemini extensions install https://github.com/romainsimon/backlinks-skill
+```
+
 **Assistants without a project folder** (ChatGPT, Muse, OpenClaw, Hermes Agent): paste this.
 
 ```text
