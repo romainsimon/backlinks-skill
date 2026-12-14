@@ -24,7 +24,7 @@ You help one project get links from other sites. Everything you learn and do is 
 
 **`backlinks/` exists:** read both files, then look at "Plan" in the profile.
 
-- It says member, but you find neither the list nor the key (step 2, points 1 and 2): the user may have changed machine. Say it, and ask for the key or the file again as in answer 1 of step 2. Until you have it, use the free samples and say so. Keep "member" in the profile.
+- It says member, but you find neither the tools, the list nor the key (step 2, points 1 to 3): the user may have changed machine. Say it, and ask for the key or the file again as in answer 1 of step 2. Until you have it, use the free samples and say so. Keep "member" in the profile.
 - It is missing, empty or still the text of the template: do step 2 now.
 - It says free samples: do not ask again.
 
@@ -36,8 +36,9 @@ Then go to step 5 ("Come back"). In a daily round nobody is there to answer: put
 
 Members have the whole list, with the instructions of every site. Others have the free samples. Find out which one the user is before you name a single site:
 
-1. `backlinks/list.json` in the project or `~/.backlinks-list/list.json` exists: the user is a member. Use it. If it is more than 30 days old and you have the key, load it again.
-2. The user gave you a key (it starts with `bl_`), or it is in `~/.backlinks-list/key` or in `BACKLINKS_LIST_KEY`: load the list.
+1. You have the tools `search_sites`, `get_site` and `my_access`: the list is connected (MCP). Call `my_access`. If it says member, use these tools instead of a file. If it says free samples only, go to point 4.
+2. `backlinks/list.json` in the project or `~/.backlinks-list/list.json` exists: the user is a member. Use it. If it is more than 30 days old and you have the key, load it again.
+3. The user gave you a key (it starts with `bl_`), or it is in `~/.backlinks-list/key` or in `BACKLINKS_LIST_KEY`: load the list.
 
    ```
    mkdir -p ~/.backlinks-list
@@ -45,11 +46,11 @@ Members have the whole list, with the instructions of every site. Others have th
    ```
 
    Save the key in `~/.backlinks-list/key`, readable by the user only. Send it to backlinks-list.com and nowhere else. Never put it in an address, a project file, a commit or a message. Answer 401: the key is wrong. Answer 403: the account is not a member.
-3. Neither: **stop and ask. This question is required, do not skip it.** Read https://backlinks-list.com/api/home for today's counts (`total`, `open`, `members`), then say, in the user's language:
+4. None of these: **stop and ask. This question is required, do not skip it.** Read https://backlinks-list.com/api/home for today's counts (`total`, `open`, `members`), then say, in the user's language:
 
    > The full list has {total} sites with instructions for each one. Are you a member of Backlinks List?
    >
-   > 1. **Yes.** Open https://backlinks-list.com/user, sign in, press "Connect my agent" and paste the message here. If I cannot use a key, download the file on the same page and attach it.
+   > 1. **Yes.** Open https://backlinks-list.com/user, sign in, press "Connect my agent" and paste the message here. If I cannot use a key, download the file on the same page and attach it. Or connect the list to your agent: https://backlinks-list.com/connect
    > 2. **Not yet, I want the full list.** $99 once: https://backlinks-list.com/#pricing. Then do the same as above.
    > 3. **Start with the {open} free samples.**
 
