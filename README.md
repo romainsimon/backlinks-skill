@@ -16,7 +16,7 @@ Then ask your agent, from your project folder:
 Get my site its first backlinks. Write the listings from my README. I submit them myself.
 ```
 
-[Other ways to install](#install) · [What it does](#what-it-does) · [Daily round](#let-it-run-every-day) · [The full list](#the-full-list) · [Connect](#connect-your-member-account) · [MCP](#or-plug-the-list-in-with-mcp) · [FAQ](#faq)
+[Other ways to install](#install) · [What it does](#what-it-does) · [Daily round](#let-it-run-every-day) · [The full list](#the-full-list) · [Connect](#connect-your-account) · [MCP](#or-plug-the-list-in-with-mcp) · [FAQ](#faq)
 
 ## What it does
 
@@ -31,9 +31,9 @@ Everything stays in two Markdown files of your project: `backlinks/profile.md` a
 
 ## A real tracker
 
-We used it for [Melies](https://melies.co), the AI filmmaking app we run. Failures included:
+We used it for one of the apps we run. Failures included. The names of paid sites are hidden here, members see them:
 
-<img src="assets/tracker.png" width="1200" alt="Backlinks tracker of melies.co with the Domain Rating, status, link type and listing of seven sites: five live, one unchecked, one lost" />
+<img src="assets/tracker.png" width="1200" alt="Backlinks tracker of one of our apps with the Domain Rating, status, link type and listing of seven sites: five live, one unchecked, one lost" />
 
 `live` means the agent opened the page and saw the link. When a page blocks it, it writes `unchecked` and asks you to look.
 
@@ -77,30 +77,23 @@ On agents with a schedule, the skill does a short daily round: up to three new s
 
 The skill is free and works on its own, with free sample sites and what it finds on the web.
 
-[Backlinks List](https://backlinks-list.com) is the private list behind it: more than 200 sites picked by hand, with their Domain Rating, a note on how to get the link and, when we know them, the price, the effort and the link type. One payment of $99. Members press "Connect my agent" on their account page and the skill loads the list by itself.
+[Backlinks List](https://backlinks-list.com) is the private list behind it: more than 200 sites picked by hand, with their Domain Rating, a note on how to get the link and, when we know them, the price, the effort and the link type. One payment of $99. Members connect their account once, and the agent searches the list when it needs it.
 
-## Connect your member account
+## Connect your account
 
-The skill is a text file that your agent reads. There is no program to install: the agent loads the list with one HTTP request.
+Your agent asks for the list site by site. There is no file to download and no program to install.
 
-1. Sign in at [backlinks-list.com/user](https://backlinks-list.com/user) and press "Connect my agent".
-2. Paste the copied message in your agent. It contains your personal key, which starts with `bl_`.
-3. The agent saves the key in `~/.backlinks-list/key` and the list in `~/.backlinks-list/list.json`. The next sessions find them there.
+1. Ask your agent: "Connect the backlinks list to my account."
+2. It shows a link and a short code. Open the link on any screen, check that the code is the same, and press Allow.
+3. The agent goes on by itself.
 
-You can also set the key yourself in `BACKLINKS_LIST_KEY`, or call the API from your own script:
+It works on a laptop, over SSH and on a server without a browser: the agent only needs a terminal. A free account reads the samples, a member reads the whole list. The instructions of 40 member sites can be opened each day.
 
-```bash
-curl -fsS https://backlinks-list.com/api/member/list \
-  -H "Authorization: Bearer $BACKLINKS_LIST_KEY" -o list.json
-```
-
-It returns the whole list as JSON. `401` means the key is wrong, `403` means the account is not a member. If your agent cannot make requests, download the file on the same page and attach it.
-
-The key opens the list and nothing else. Keep the key and the list out of your repository: the list is paid content.
+The access is read only. The agent cannot pay, submit or change anything, and you can disconnect it at [backlinks-list.com/user](https://backlinks-list.com/user).
 
 ## Or plug the list in with MCP
 
-For Claude, ChatGPT, Cursor and any chat that takes a remote MCP server. One address, read only:
+For Claude, ChatGPT, Cursor and any chat that takes a remote MCP server:
 
 ```text
 https://backlinks-list.com/mcp
@@ -111,7 +104,14 @@ claude mcp add --transport http backlinks-list https://backlinks-list.com/mcp
 codex mcp add backlinks-list --url https://backlinks-list.com/mcp
 ```
 
-Your agent opens a sign in page. A free account reads the samples, a member reads the whole list. Three tools: `search_sites`, `get_site` and `my_access`. It cannot pay, submit or change anything, and you can disconnect it on your account page. Steps for each agent: [backlinks-list.com/connect](https://backlinks-list.com/connect).
+On a server without a browser:
+
+```bash
+claude mcp login backlinks-list --no-browser
+codex mcp login backlinks-list --no-browser
+```
+
+Three tools: `search_sites`, `get_site` and `my_access`. Steps for each agent: [backlinks-list.com/connect](https://backlinks-list.com/connect).
 
 ## What it will not do
 
@@ -132,7 +132,7 @@ A link without `nofollow`, `ugc` or `sponsored` in its `rel` attribute. It can p
 AI assistants learn about products from other sites, so being listed and described in more places helps them know you exist. It is not a guarantee.
 
 **Where does my data go?**
-It stays in your repository. The skill reads public pages, and backlinks-list.com to get the list and its counts. If you are a member, your key is sent to backlinks-list.com and nowhere else.
+It stays in your repository. The skill reads public pages, and backlinks-list.com to get the list and its counts. If you connect an account, its token is sent to backlinks-list.com and nowhere else.
 
 ## License
 
