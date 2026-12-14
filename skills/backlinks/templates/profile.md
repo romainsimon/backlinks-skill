@@ -13,7 +13,7 @@ What every form asks for. Fill it once, reuse it everywhere.
 - **Social accounts:**
 - **Logo (path, size):**
 - **Screenshots (paths):**
-- **Plan:** member of Backlinks List, or free samples
+- **Plan (member or free samples):**
 
 ## Texts
 

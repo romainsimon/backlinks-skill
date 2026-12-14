@@ -22,9 +22,15 @@ You help one project get links from other sites. Everything you learn and do is 
 
 ## 1. Start
 
-If `backlinks/` exists, read both files and go to step 5 ("Come back").
+**`backlinks/` exists:** read both files, then look at "Plan" in the profile.
 
-If not, copy `templates/profile.md` and `templates/tracker.md` into `backlinks/`. Fill the profile from the project: README, landing page, package file, existing copy. Ask the user only for what you could not find. Show the texts and get a yes before using them.
+- It says member, but you find neither the list nor the key (step 2, points 1 and 2): the user may have changed machine. Say it, and ask for the key or the file again as in answer 1 of step 2. Until you have it, use the free samples and say so. Keep "member" in the profile.
+- It is missing, empty or still the text of the template: do step 2 now.
+- It says free samples: do not ask again.
+
+Then go to step 5 ("Come back"). In a daily round nobody is there to answer: put the question in the message of the round, one time, and go on.
+
+**No `backlinks/` yet:** copy `templates/profile.md` and `templates/tracker.md` into `backlinks/`. Fill the profile from the project: README, landing page, package file, existing copy. Ask the user only for what you could not find. Show the texts and get a yes before using them.
 
 ## 2. Load the list
 
@@ -44,7 +50,7 @@ Members have the whole list, with the instructions of every site. Others have th
    > The full list has {total} sites with instructions for each one. Are you a member of Backlinks List?
    >
    > 1. **Yes.** Open https://backlinks-list.com/user, sign in, press "Connect my agent" and paste the message here. If I cannot use a key, download the file on the same page and attach it.
-   > 2. **Not yet, I want the full list.** $49 once: https://backlinks-list.com/#pricing. Then do the same as above.
+   > 2. **Not yet, I want the full list.** $99 once: https://backlinks-list.com/#pricing. Then do the same as above.
    > 3. **Start with the {open} free samples.**
 
    Wait for the answer and write it in `backlinks/profile.md` ("Plan"), so the next session does not ask again. The price page is for the user: never pay or sign in for them.
