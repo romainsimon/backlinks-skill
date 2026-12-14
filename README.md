@@ -1,49 +1,105 @@
-# Backlinks skill
+<a href="https://backlinks-list.com"><img src="assets/banner.png" width="1280" alt="Backlinks skill: your agent finds the sites, writes the listings and checks the links. You press submit. Works with Claude Code, Codex, Cursor, Gemini CLI, Copilot, Windsurf, Muse, OpenClaw and Hermes Agent." /></a>
 
-An agent skill that gets a website its first backlinks. It reads your project, writes the listings, keeps a tracker in your repository and goes back to check that the links are there.
+# Backlinks skill for Claude Code, Codex and Cursor
+
+**A free agent skill that gets your website its first backlinks.** It reads your project, proposes sites that fit, writes each listing, keeps a tracker in your repository, and goes back to check that the links are live and dofollow.
 
 You press submit. The agent never creates an account, pays, or posts for you.
 
-## Use it
-
-Paste this in your agent, from your project folder:
-
-```
-Read https://backlinks-list.com/skill.md and set it up in this project.
-
-Propose the sites that fit it. Write the listings from my README. I submit them myself. Keep backlinks/tracker.md up to date.
-
-If you can run on a schedule, do the daily round of the skill: find new sites that fit, prepare the next listing, check my links, and tell me what is ready.
+```bash
+npx skills add romainsimon/backlinks-skill
 ```
 
-Or copy the folder yourself:
+Then ask your agent, from your project folder:
 
-```
-git clone https://github.com/romainsimon/backlinks-skill
-mkdir -p .claude/skills
-cp -r backlinks-skill/skills/backlinks .claude/skills/
+```text
+Get my site its first backlinks. Write the listings from my README. I submit them myself.
 ```
 
-For Codex and most other agents, use `.agents/skills/` instead of `.claude/skills/`.
+[Other ways to install](#install) · [What it does](#what-it-does) · [Daily round](#let-it-run-every-day) · [The full list](#the-full-list) · [FAQ](#faq)
 
 ## What it does
 
-- **Profile.** Fills `backlinks/profile.md` from your README and landing page: name, audience, price, and texts in four lengths. You correct it once.
-- **Choice.** Proposes up to ten sites that fit, with the reason for each. Free and easy ones first.
-- **Listings.** Opens the submission page, reads what it asks for today, and writes the answers. The wording changes from site to site.
-- **Checks.** Opens your listings and reads the `rel` attribute of the link. `live` means it saw the link, with the date.
-- **Daily round.** On agents that run on a schedule: up to three new sites, one listing ready, links checked, one short message. It stops preparing when three listings wait for you.
+| Step | What your agent does | What you do |
+| --- | --- | --- |
+| 1. Profile | Reads your README and landing page, and writes your name, audience, price and texts in four lengths | Correct it once |
+| 2. Choice | Proposes up to ten sites that fit, with the reason for each. Free and easy ones first | Cross out the ones you dislike |
+| 3. Listings | Opens each submission page, reads what it asks for today, and writes the answers in different words each time | Sign in, paste, submit |
+| 4. Checks | Opens your listings and reads the `rel` attribute of each link: dofollow, nofollow, or gone | Read three lines |
 
-## The list
+Everything stays in two Markdown files of your project: `backlinks/profile.md` and `backlinks/tracker.md`. The next session starts where this one stopped.
 
-The skill works on its own with a few sample sites and what it finds on the web.
+## A real tracker
 
-[backlinks-list.com](https://backlinks-list.com) sells the full list, with where to submit, the steps and the catch for each site. One payment of $49. Save the member file as `~/.backlinks-list/list.json` and the skill finds it in all your projects.
+We used it for [Melies](https://melies.co), the AI filmmaking app we run. Failures included:
+
+<img src="assets/tracker.png" width="1200" alt="Backlinks tracker of melies.co with the Domain Rating, status, link type and listing of seven sites: five live, one unchecked, one lost" />
+
+`live` means the agent opened the page and saw the link. When a page blocks it, it writes `unchecked` and asks you to look.
+
+## Install
+
+**Any agent** that reads skills (Claude Code, Codex, Cursor, Gemini CLI, Copilot, Windsurf and others):
+
+```bash
+npx skills add romainsimon/backlinks-skill
+```
+
+**Claude Code plugin:**
+
+```text
+/plugin marketplace add romainsimon/backlinks-skill
+/plugin install backlinks@backlinks-list
+```
+
+**Assistants without a project folder** (ChatGPT, Muse, OpenClaw, Hermes Agent): paste this.
+
+```text
+Read https://backlinks-list.com/skill.md and set it up.
+Get my site its first backlinks. Write the listings from my website. I submit them myself.
+```
+
+**By hand:** copy `skills/backlinks` into `.claude/skills/` for Claude Code, or `.agents/skills/` for Codex and most others.
+
+## Things to ask
+
+- "Where should I submit my site?"
+- "Write the Product Hunt listing from my README."
+- "Which of my backlinks are live, and which are dofollow?"
+- "Where are we with the backlinks?"
+- "Do the daily round every morning at 9."
+
+## Let it run every day
+
+On agents with a schedule, the skill does a short daily round: up to three new sites that fit, one listing ready to paste, your links checked, one short message. It never submits anything alone, and it stops preparing when three listings wait for you.
+
+## The full list
+
+The skill is free and works on its own, with free sample sites and what it finds on the web.
+
+[Backlinks List](https://backlinks-list.com) is the private list behind it: more than 200 sites picked by hand, each with its Domain Rating, price, link type, where to submit, the steps and the catch. One payment of $49. Members press "Connect my agent" on their account page and the skill loads the list by itself.
 
 ## What it will not do
 
-Links are one signal among many. Nobody can promise a position in Google, a Domain Rating or a mention by ChatGPT. The skill refuses link farms, paid link networks and mass submission, because Google's rules name them.
+Links are one signal among many. Nobody can promise a position in Google, a Domain Rating or a mention by ChatGPT. The skill refuses link farms, paid link networks and mass submission, because Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies#link-spam) name them.
+
+## FAQ
+
+**Does it submit my site for me?**
+No. It prepares the text and opens the right page. You sign in, solve the captcha and press the button. That keeps your accounts safe and your listings accepted.
+
+**Do I need the paid list?**
+No. Without it, your agent starts with the free samples and searches the web for more. With it, it picks from sites we already checked and follows their instructions.
+
+**What is a dofollow link?**
+A link without `nofollow`, `ugc` or `sponsored` in its `rel` attribute. It can pass ranking credit. Nofollow links still bring visitors and mentions.
+
+**Do backlinks help with ChatGPT and AI search?**
+AI assistants learn about products from other sites, so being listed and described in more places helps them know you exist. It is not a guarantee.
+
+**Where does my data go?**
+It stays in your repository. The skill reads public pages, and backlinks-list.com to get the list and its counts. If you are a member, your key is sent to backlinks-list.com and nowhere else.
 
 ## License
 
-MIT, for the skill. The member list is not part of this repository.
+MIT, for the skill. The member list is private and is not part of this repository.

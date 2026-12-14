@@ -1,0 +1,13 @@
+{
+  "name": "backlinks-list",
+  "owner": { "name": "Backlinks List", "url": "https://backlinks-list.com" },
+  "metadata": { "description": "The agent skill of backlinks-list.com" },
+  "plugins": [
+    {
+      "name": "backlinks",
+      "source": "./",
+      "description": "Gets a website its first backlinks: picks the sites, writes the listings, tracks them and checks the links.",
+      "category": "marketing"
+    }
+  ]
+}
